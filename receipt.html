@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Receipt — Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;600;700;900&family=Orbitron:wght@400;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black:     #080c10;
+      --surface:   #0d1520;
+      --surface2:  #111b2a;
+      --surface3:  #162236;
+      --glass-border: rgba(47,160,132,0.22);
+      --teal:      #1F6F5F;
+      --teal2:     #2FA084;
+      --teal3:     #6FCF97;
+      --neon-cyan: #00e5ff;
+      --neon-pink: #f472b6;
+      --neon-pur:  #a78bfa;
+      --text:      #EEEEEE;
+      --text2:     rgba(238,238,238,0.65);
+      --text3:     rgba(238,238,238,0.4);
+      --font-d:    'Orbitron', 'Noto Sans Lao', monospace;
+      --font-b:    'Noto Sans Lao', sans-serif;
+      --font-l:    'Noto Sans Lao', sans-serif;
+      --r:         12px;
+      --rl:        18px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-b);
+      background: var(--black);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 60px 24px 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 20% 10%, rgba(31,111,95,0.1) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(0,229,255,0.05) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 50% 50%, rgba(139,92,246,0.05) 0%, transparent 60%),
+        linear-gradient(180deg, #080c10 0%, #0a0f16 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(47,160,132,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47,160,132,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 0;
+      pointer-events: none;
+      mask-image: linear-gradient(180deg, transparent, rgba(0,0,0,0.4) 20%, rgba(0,0,0,0.3) 80%, transparent);
+    }
+
+    .receipt-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text3);
+      font-family: var(--font-d);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      margin-bottom: 36px;
+      transition: color 0.25s;
+    }
+    .back-link:hover { color: var(--teal3); }
+
+    .receipt-card {
+      background: rgba(13,21,32,0.85);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--rl);
+      overflow: hidden;
+      backdrop-filter: blur(30px);
+      box-shadow:
+        0 20px 60px rgba(0,0,0,0.5),
+        0 0 80px rgba(47,160,132,0.06),
+        0 0 1px rgba(47,160,132,0.25);
+      position: relative;
+    }
+
+    .receipt-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--teal2), var(--teal3), var(--neon-cyan), var(--neon-pur));
+    }
+
+    .receipt-header {
+      padding: 36px 40px 32px;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      background: rgba(8,12,16,0.4);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon-wrap {
+      width: 42px; height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--teal2), var(--teal3));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 0 20px rgba(47,160,132,0.5);
+    }
+    .brand-name {
+      font-family: var(--font-d);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      background: linear-gradient(135deg, var(--teal3), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .receipt-meta { text-align: right; }
+    .receipt-label {
+      font-family: var(--font-d);
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      font-weight: 600;
+      color: var(--teal2);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .receipt-id {
+      font-family: var(--font-d);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      letter-spacing: 0.05em;
+    }
+    .receipt-date {
+      font-size: 0.78rem;
+      color: var(--text3);
+      font-family: var(--font-l);
+    }
+
+    .success-banner {
+      background: rgba(31,111,95,0.1);
+      border-bottom: 1px solid rgba(47,160,132,0.2);
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .success-icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(47,160,132,0.2);
+      border: 1px solid rgba(47,160,132,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(47,160,132,0.3);
+      color: var(--teal3);
+    }
+    .success-text h3 {
+      font-family: var(--font-d);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--teal3);
+      margin-bottom: 3px;
+      letter-spacing: 0.06em;
+    }
+    .success-text p {
+      font-size: 0.8rem;
+      color: var(--text3);
+      font-family: var(--font-l);
+      line-height: 1.5;
+    }
+
+    .receipt-body { padding: 36px 40px; }
+
+    .r-section-title {
+      font-family: var(--font-d);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      font-weight: 600;
+      color: var(--teal2);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .r-section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--glass-border), transparent);
+    }
+
+    .customer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .info-field {
+      background: rgba(22,34,54,0.6);
+      border: 1px solid rgba(47,160,132,0.12);
+      border-radius: var(--r);
+      padding: 14px 16px;
+    }
+    .info-field label {
+      display: block;
+      font-family: var(--font-d);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      font-weight: 600;
+      color: var(--text3);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .info-field p {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.5;
+      font-family: var(--font-l);
+    }
+    .info-field.full { grid-column: 1 / -1; }
+
+    /* Payment badge */
+    .payment-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(47,160,132,0.1);
+      border: 1px solid rgba(47,160,132,0.25);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-family: var(--font-l);
+      font-size: 0.78rem;
+      color: var(--teal3);
+      font-weight: 600;
+    }
+
+    .items-wrap {
+      background: rgba(13,21,32,0.5);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r);
+      overflow: hidden;
+      margin-bottom: 0;
+    }
+
+    .items-table { width: 100%; border-collapse: collapse; }
+    .items-table thead tr {
+      border-bottom: 1px solid var(--glass-border);
+      background: rgba(8,12,16,0.4);
+    }
+    .items-table th {
+      font-family: var(--font-d);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      font-weight: 600;
+      color: var(--text3);
+      text-transform: uppercase;
+      padding: 14px 16px;
+      text-align: left;
+    }
+    .items-table th:last-child { text-align: right; }
+    .items-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(47,160,132,0.07);
+      vertical-align: middle;
+    }
+    .items-table tbody tr:last-child td { border-bottom: none; }
+    .items-table td:last-child { text-align: right; }
+
+    .item-thumb {
+      width: 48px; height: 48px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--glass-border);
+      padding: 4px;
+    }
+    .item-name {
+      font-family: var(--font-l);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+      color: var(--text);
+      letter-spacing: 0;
+    }
+    .item-cat {
+      font-size: 0.72rem;
+      color: var(--text3);
+      font-family: var(--font-l);
+    }
+    .item-qty {
+      font-size: 0.82rem;
+      color: var(--text2);
+      font-family: var(--font-l);
+    }
+    .item-price {
+      font-family: var(--font-l);
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--teal3), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .receipt-total-section {
+      background: rgba(13,21,32,0.5);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r);
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      font-size: 0.85rem;
+      color: var(--text2);
+      border-bottom: 1px solid rgba(47,160,132,0.07);
+      font-family: var(--font-l);
+    }
+    .total-row:last-child { border-bottom: none; }
+    .total-row.grand {
+      background: rgba(47,160,132,0.06);
+      border-top: 1px solid rgba(47,160,132,0.2);
+      padding: 18px 20px;
+      font-family: var(--font-l);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .total-row.grand .grand-amount {
+      font-family: var(--font-l);
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, var(--teal3), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 8px rgba(47,160,132,0.4));
+    }
+    .disc-row { color: var(--teal3) !important; }
+
+    .receipt-footer {
+      background: rgba(8,12,16,0.5);
+      border-top: 1px solid var(--glass-border);
+      padding: 24px 40px;
+      text-align: center;
+    }
+    .receipt-footer p {
+      font-size: 0.78rem;
+      color: var(--text3);
+      line-height: 1.8;
+      font-family: var(--font-l);
+    }
+    .receipt-footer strong { color: var(--text2); }
+
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn-print {
+      background: linear-gradient(135deg, var(--teal), var(--teal2));
+      color: white;
+      border: none;
+      cursor: pointer;
+      padding: 15px 28px;
+      font-family: var(--font-d);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: var(--r);
+      flex: 1;
+      transition: all 0.25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 20px rgba(47,160,132,0.35);
+    }
+    .btn-print:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(47,160,132,0.5); }
+
+    .btn-back {
+      background: rgba(13,21,32,0.8);
+      color: var(--text2);
+      border: 1px solid var(--glass-border);
+      padding: 15px 24px;
+      font-family: var(--font-d);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: var(--r);
+      cursor: pointer;
+      transition: all 0.25s;
+      backdrop-filter: blur(10px);
+    }
+    .btn-back:hover { border-color: rgba(47,160,132,0.5); color: var(--teal3); background: rgba(47,160,132,0.08); }
+
+    .no-order { text-align: center; padding: 100px 24px; }
+    .no-order-icon { font-size: 3rem; margin-bottom: 20px; opacity: 0.4; }
+    .no-order h2 {
+      font-family: var(--font-d);
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: var(--text);
+      letter-spacing: 0.05em;
+    }
+    .no-order p { margin-bottom: 32px; color: var(--text3); font-family: var(--font-l); }
+
+    @media (max-width: 640px) {
+      body { padding: 32px 16px 60px; }
+      .receipt-header { padding: 24px; flex-direction: column; }
+      .receipt-meta { text-align: left; }
+      .receipt-body { padding: 24px; }
+      .customer-grid { grid-template-columns: 1fr; }
+      .receipt-footer { padding: 20px 24px; }
+      .success-banner { padding: 16px 24px; }
+      .action-buttons { flex-direction: column; }
+      .items-table th:nth-child(1),
+      .items-table td:nth-child(1) { display: none; }
+    }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      body::before, body::after { display: none !important; }
+      .back-link, .action-buttons { display: none !important; }
+      .receipt-card { border: 1px solid #ccc !important; box-shadow: none !important; background: #fff !important; }
+      .receipt-card::before { display: none !important; }
+      .receipt-header { background: #f8f8f8 !important; border-color: #ddd !important; }
+      .success-banner { background: #f0fff4 !important; border-color: #ccc !important; }
+      .success-text h3 { color: #1F6F5F !important; -webkit-text-fill-color: #1F6F5F !important; }
+      .success-text p { color: #555 !important; }
+      .receipt-body { padding: 24px !important; background: #fff !important; }
+      .info-field { background: #f8f8f8 !important; border-color: #ddd !important; }
+      .info-field label { color: #888 !important; }
+      .info-field p { color: #000 !important; }
+      .items-wrap { border-color: #ddd !important; background: #fff !important; }
+      .items-table th { color: #888 !important; background: #f5f5f5 !important; }
+      .items-table td { border-color: #eee !important; }
+      .item-name { color: #000 !important; -webkit-text-fill-color: #000 !important; }
+      .item-price { -webkit-text-fill-color: #1F6F5F !important; }
+      .receipt-total-section { background: #fff !important; border-color: #ddd !important; }
+      .total-row { border-color: #eee !important; color: #555 !important; }
+      .total-row.grand { background: #f0fff4 !important; }
+      .grand-amount { -webkit-text-fill-color: #1F6F5F !important; }
+      .brand-name { -webkit-text-fill-color: #1F6F5F !important; }
+      .receipt-footer { background: #f8f8f8 !important; border-color: #ddd !important; }
+      .receipt-footer p { color: #666 !important; }
+      .receipt-date, .receipt-label { color: #888 !important; }
+      .payment-badge { border-color: #ccc !important; color: #1F6F5F !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="receipt-wrapper" id="app">
+    <!-- Loaded by JS -->
+  </div>
+
+  <script>
+    function formatKip(amount) {
+      return Math.round(amount).toLocaleString('en-US') + ' ກີບ';
+    }
+
+    (function () {
+      const raw = localStorage.getItem('StudioOrder');
+      const app = document.getElementById('app');
+
+      if (!raw) {
+        app.innerHTML = `
+          <div class="receipt-card" style="padding:0">
+            <div class="receipt-header">
+              <div class="brand">
+                <div class="brand-icon-wrap">◉</div>
+                <span class="brand-name">STUDIO</span>
+              </div>
+            </div>
+            <div class="receipt-body">
+              <div class="no-order">
+                <div class="no-order-icon">◉</div>
+                <h2>ບໍ່ພົບຂໍ້ມູນການສັ່ງຊື້</h2>
+                <p>ທ່ານຍັງບໍ່ໄດ້ສັ່ງຊື້ສິນຄ້າ ກະລຸນາກັບໄປຮ້ານ.</p>
+                <button class="btn-print" onclick="window.location.href='index.html'" style="max-width:220px;margin:0 auto;">
+                  ← ກັບໄປໜ້າຮ້ານ
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const order = JSON.parse(raw);
+      const { customer, items, subtotal, discountPercent, appliedCoupon, total, date, orderId, paymentMethod } = order;
+
+      const itemsHTML = items.map(item => `
+        <tr>
+          <td><img class="item-thumb" src="${item.image}" alt="${item.name}"/></td>
+          <td>
+            <p class="item-name">${item.name}</p>
+            <p class="item-cat">${item.category}</p>
+          </td>
+          <td class="item-qty">× ${item.qty}</td>
+          <td><span class="item-price">${formatKip(item.price * item.qty)}</span></td>
+        </tr>
+      `).join('');
+
+      const discRow = discountPercent > 0 ? `
+        <div class="total-row disc-row">
+          <span>ສ່ວນຫຼຸດ ${discountPercent}% (${appliedCoupon})</span>
+          <span>-${formatKip(subtotal * discountPercent / 100)}</span>
+        </div>
+      ` : '';
+
+      app.innerHTML = `
+        <a class="back-link" href="index.html">← ກັບໄປໜ້າຮ້ານ</a>
+
+        <div class="receipt-card" id="receiptCard">
+          <div class="receipt-header">
+            <div class="brand">
+              <div class="brand-icon-wrap">◉</div>
+              <span class="brand-name">STUDIO</span>
+            </div>
+            <div class="receipt-meta">
+              <p class="receipt-label">ໃບບິນຮັບເງິນ / Receipt</p>
+              <p class="receipt-id">${orderId}</p>
+              <p class="receipt-date">${date}</p>
+            </div>
+          </div>
+
+          <div class="success-banner">
+            <div class="success-icon">✓</div>
+            <div class="success-text">
+              <h3>ORDER CONFIRMED</h3>
+              <p>ຂອບໃຈທ່ານທີ່ໃຊ້ບໍລິການ Studio. ສິນຄ້າຂອງທ່ານກຳລັງຖືກກຽມສົ່ງ.</p>
+            </div>
+          </div>
+
+          <div class="receipt-body">
+            <p class="r-section-title">ຂໍ້ມູນລູກຄ້າ</p>
+            <div class="customer-grid">
+              <div class="info-field">
+                <label>ຊື່ ແລະ ນາມສະກຸນ</label>
+                <p>${customer.name}</p>
+              </div>
+              <div class="info-field">
+                <label>ເບີໂທລະສັບ</label>
+                <p>${customer.phone}</p>
+              </div>
+              <div class="info-field full">
+                <label>ທີ່ຢູ່ຈັດສົ່ງ</label>
+                <p>${customer.address}</p>
+              </div>
+
+            </div>
+
+            <p class="r-section-title">ລາຍການສິນຄ້າ</p>
+            <div class="items-wrap">
+              <table class="items-table">
+                <thead>
+                  <tr>
+                    <th style="width:64px"></th>
+                    <th>ສິນຄ້າ</th>
+                    <th>ຈຳນວນ</th>
+                    <th>ລາຄາ (ກີບ)</th>
+                  </tr>
+                </thead>
+                <tbody>${itemsHTML}</tbody>
+              </table>
+            </div>
+
+            <p class="r-section-title" style="margin-top:28px;">ສະຫຼຸບຍອດ</p>
+            <div class="receipt-total-section">
+              <div class="total-row">
+                <span>ລາຄາລວມ (ກ່ອນຫຼຸດ)</span>
+                <span>${formatKip(subtotal)}</span>
+              </div>
+              ${discRow}
+              <div class="total-row">
+                <span>ຄ່າຈັດສົ່ງ</span>
+                <span style="color:#6FCF97">ຟຣີ</span>
+              </div>
+              <div class="total-row grand">
+                <span>ຍອດລວມທັງໝົດ</span>
+                <span class="grand-amount">${formatKip(total)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="receipt-footer">
+            <p>
+              <strong>ຂອບໃຈທີ່ໃຊ້ບໍລິການ Studio.</strong><br/>
+              ສອບຖາມ: support@studio.com &nbsp;|&nbsp; 020-5589-0199<br/>
+              ກະລຸນາເກັບໃບບິນນີ້ໄວ້ສຳລັບການອ້າງອີງ.
+            </p>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn-print" onclick="window.print()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            ພິມ / PDF
+          </button>
+          <button class="btn-back" onclick="window.location.href='index.html'">
+            ← ສັ່ງຊື້ໃໝ່
+          </button>
+        </div>
+      `;
+    })();
+  </script>
+</body>
+</html>

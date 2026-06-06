@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Studio — Premium Camera Equipment</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;600;700;900&family=Orbitron:wght@400;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ===== BACKGROUND SCENE ===== -->
+  <div class="bg-scene">
+    <div class="bg-gradient-mesh"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-stars" id="bgStars"></div>
+    <div class="bg-particles" id="bgParticles"></div>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+
+  <div class="site-wrap">
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header" id="siteHeader">
+      <div class="header-topbar">
+        <div class="topbar-inner">
+          <div class="topbar-item">
+            <span class="topbar-dot"></span>
+            <span>ຟຣີຄ່າຈັດສົ່ງສຳລັບທຸກການສັ່ງຊື້</span>
+          </div>
+          <div class="topbar-divider"></div>
+          <div class="topbar-item">
+            <span class="topbar-dot" style="background:var(--neon-cyan);box-shadow:0 0 6px var(--neon-cyan);"></span>
+            <span>Premium Camera Equipment</span>
+          </div>
+          <div class="topbar-divider"></div>
+          <div class="topbar-item">
+            <span class="topbar-dot" style="background:var(--neon-purple);box-shadow:0 0 6px var(--neon-purple);"></span>
+            <span>ໃຊ້ໂຄດ <strong style="color:var(--teal3);">LAO2026</strong> ຫຼຸດ 5% <strong style="color:var(--teal3);">STUDIO</strong> ຫຼຸດ 10% </span>
+          </div>
+        </div>
+      </div>
+      <div class="header-inner">
+        <a class="brand" href="#">
+          <div class="brand-icon-wrap">◉</div>
+          <div class="brand-text">
+            <span class="brand-name">STUDIO</span>
+            <span class="brand-sub">Premium · Cyber Store</span>
+          </div>
+        </a>
+        <nav class="header-nav">
+          <a href="#products">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            ສິນຄ້າ
+          </a>
+          <a href="#" onclick="openCheckoutModal(); return false;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            ຊຳລະເງິນ
+          </a>
+        </nav>
+        <button class="cart-btn" onclick="toggleCart()" aria-label="Open cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span id="cartCountLabel" style="display:none;font-family:'Noto Sans Lao',sans-serif;font-size:0.92rem;font-weight:700;color:#EEEEEE;">ກະຕ່າ</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-tagline">ອຸປະກອນລະດັບ Cyber Premium</p>
+        <h1 class="hero-title">ບັນທຶກທຸກ<br/><em>ຊ່ວງເວລາ</em></h1>
+        <p class="hero-sub">ກ້ອງ, ເລນ ແລະ ອຸປະກອນ Premium ສຳລັບ Content Creator ມືອາຊີບ. ເທັກໂນໂລຈີໃໝ່ .</p>
+        <div class="hero-actions">
+          <a href="#products" class="btn-primary">ເລືອກຊື້ສິນຄ້າ <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="orbit-system">
+          <div class="dashboard-card dash-card-1">
+            <div class="dash-metric">33 MP</div>
+            <div class="dash-label">BSI Full-Frame Sensor</div>
+            <div class="dash-trend">▲ Ultra Detail</div>
+          </div>
+          <div class="dashboard-card dash-card-2">
+            <div class="dash-metric">4K/60</div>
+            <div class="dash-label">Video Resolution</div>
+            <div class="dash-trend">✦ Cinema Grade</div>
+          </div>
+          <div class="orbit-icon icon-html">f/1.2 APERTURE</div>
+          <div class="orbit-icon icon-css">AI AUTO-FOCUS</div>
+          <div class="orbit-icon icon-js">ISO 51200</div>
+          <div class="orbit-icon icon-ai" style="color:var(--neon-cyan);border-color:rgba(0,229,255,0.3);">RAW + JPEG</div>
+          <div class="orbit-ring orbit-ring-1"><div class="orbit-dot"></div></div>
+          <div class="orbit-ring orbit-ring-2"><div class="orbit-dot"></div></div>
+          <div class="orbit-ring orbit-ring-3"><div class="orbit-dot"></div></div>
+          <div class="orbit-center">
+            <svg class="lens-svg" viewBox="0 0 120 120" width="72" height="72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="56" stroke="rgba(47,160,132,0.5)" stroke-width="2"/>
+              <g opacity="0.85">
+                <ellipse cx="60" cy="60" rx="10" ry="38" fill="rgba(47,160,132,0.18)" stroke="rgba(47,160,132,0.5)" stroke-width="1" transform="rotate(0 60 60)"/>
+                <ellipse cx="60" cy="60" rx="10" ry="38" fill="rgba(47,160,132,0.18)" stroke="rgba(47,160,132,0.5)" stroke-width="1" transform="rotate(30 60 60)"/>
+                <ellipse cx="60" cy="60" rx="10" ry="38" fill="rgba(47,160,132,0.18)" stroke="rgba(47,160,132,0.5)" stroke-width="1" transform="rotate(60 60 60)"/>
+                <ellipse cx="60" cy="60" rx="10" ry="38" fill="rgba(47,160,132,0.18)" stroke="rgba(47,160,132,0.5)" stroke-width="1" transform="rotate(90 60 60)"/>
+                <ellipse cx="60" cy="60" rx="10" ry="38" fill="rgba(47,160,132,0.18)" stroke="rgba(47,160,132,0.5)" stroke-width="1" transform="rotate(120 60 60)"/>
+                <ellipse cx="60" cy="60" rx="10" ry="38" fill="rgba(47,160,132,0.18)" stroke="rgba(47,160,132,0.5)" stroke-width="1" transform="rotate(150 60 60)"/>
+              </g>
+              <circle cx="60" cy="60" r="20" fill="rgba(8,12,16,0.9)" stroke="rgba(0,229,255,0.6)" stroke-width="1.5"/>
+              <circle cx="60" cy="60" r="13" fill="rgba(47,160,132,0.15)" stroke="rgba(47,160,132,0.8)" stroke-width="1"/>
+              <circle cx="52" cy="52" r="4" fill="rgba(255,255,255,0.12)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CART SIDEBAR ===== -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h2>ກະຕ່າຊື້ເຄື່ອງ</h2>
+        <button class="close-cart" onclick="toggleCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="cart-empty">ກະຕ່າຊື້ເຄື່ອງຫວ່າງ</p>
+      </div>
+      <div class="cart-footer" id="cartFooter" style="display:none">
+        <div class="cart-discount" id="cartDiscountRow" style="display:none"></div>
+        <div class="cart-total">
+          <span>ຍອດລວມ</span>
+          <span id="cartTotal">0 ກີບ</span>
+        </div>
+        <button class="btn-primary full-width" onclick="openCheckoutModal()" style="text-align:center;justify-content:center;">
+          ຊຳລະເງິນ →
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===== PRODUCTS SECTION ===== -->
+    <section class="products-section" id="products">
+      <div class="section-header scroll-reveal">
+        <p class="section-label">ສິນຄ້າຂອງພວກເຮົາ</p>
+        <h2 class="section-title">ອຸປະກອນ Cyber Studio</h2>
+      </div>
+
+      <div class="search-wrap scroll-reveal">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position:absolute;left:18px;z-index:2;pointer-events:none;color:var(--teal2);transition:all 0.28s;"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input
+            type="text"
+            class="search-input"
+            id="searchInput"
+            placeholder="ຄົ້ນຫາສິນຄ້າ..."
+            oninput="handleSearch(this.value)"
+            autocomplete="off"
+          />
+          <button class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="Clear search">✕</button>
+        </div>
+        <div class="search-glow"></div>
+      </div>
+
+      <div class="category-filter scroll-reveal" id="categoryFilter">
+        <button class="filter-btn active" onclick="filterCategory('all', this)">ທັງໝົດ</button>
+        <button class="filter-btn" onclick="filterCategory('camera', this)">📷 ກ້ອງຖ່າຍຮູບ</button>
+        <button class="filter-btn" onclick="filterCategory('lens', this)">🔭 ເລນກ້ອງ</button>
+        <button class="filter-btn" onclick="filterCategory('accessories', this)">🎛 ອຸປະກອນເສີມ</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="brand">
+          <div class="brand-icon-wrap" style="width:32px;height:32px;font-size:1rem;">◉</div>
+          <span class="brand-name">STUDIO</span>
+        </div>
+        <p class="footer-copy">© 2026 Studio. All rights reserved. | support@studio.com</p>
+      </div>
+    </footer>
+
+  </div><!-- /site-wrap -->
+
+  <!-- ===== CHECKOUT MODAL ===== -->
+  <div class="modal-overlay" id="checkoutModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-brand-icon">◉</span>
+          <div>
+            <h2 class="modal-title" id="modalTitle">ຊຳລະເງິນ</h2>
+            <p class="modal-subtitle">ກວດສອບ ແລະ ຢືນຢັນການສັ່ງຊື້ຂອງທ່ານ</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal()" aria-label="ປິດ">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+
+        <!-- Left Column: Order Summary + Payment -->
+        <div class="modal-col modal-col-left">
+
+          <!-- Order Summary -->
+          <div class="modal-section">
+            <h3 class="modal-section-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+              ລາຍການສິນຄ້າ
+            </h3>
+            <div id="modalOrderSummary"></div>
+          </div>
+
+        </div><!-- /modal-col-left -->
+
+        <!-- Right Column: Delivery Info -->
+        <div class="modal-col modal-col-right">
+          <div class="modal-section">
+            <h3 class="modal-section-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              ຂໍ້ມູນການຈັດສົ່ງ
+            </h3>
+
+            <div class="form-group">
+              <label for="modalCustName">ຊື່ ແລະ ນາມສະກຸນ <span class="required">*</span></label>
+              <input type="text" id="modalCustName" placeholder="ກາລຸນາໃສ່ຊື່ຂອງທ່ານ" autocomplete="name"/>
+            </div>
+            <div class="form-group">
+              <label for="modalCustPhone">ເບີໂທລະສັບ <span class="required">*</span></label>
+              <input type="tel" id="modalCustPhone" placeholder="020 XXXX XXXX" autocomplete="tel"/>
+            </div>
+            <div class="form-group">
+              <label for="modalCustAddress">ທີ່ຢູ່ຈັດສົ່ງ <span class="required">*</span></label>
+              <textarea id="modalCustAddress" rows="3" placeholder="ບ້ານ, ເມືອງ, ແຂວງ" autocomplete="street-address"></textarea>
+            </div>
+
+            <!-- Coupon inside modal -->
+            <div class="form-group coupon-group">
+              <label for="modalCouponInput">ລະຫັດສ່ວນຫຼຸດ (Coupon)</label>
+              <div class="coupon-row">
+                <input type="text" id="modalCouponInput" placeholder="ໃສ່ລະຫັດສ່ວນຫຼຸດ" style="text-transform:uppercase"/>
+                <button class="btn-coupon" onclick="applyCouponModal()">ນຳໃຊ້</button>
+              </div>
+              <p class="coupon-msg" id="modalCouponMsg"></p>
+            </div>
+
+            <div class="modal-secure-note">
+              🔒 ຂໍ້ມູນຂອງທ່ານຈະຖືກເຂົ້າລະຫັດ ແລະ ປອດໄພ
+            </div>
+          </div>
+        </div><!-- /modal-col-right -->
+
+      </div><!-- /modal-body -->
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" onclick="closeModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          ຍົກເລີກ
+        </button>
+        <button class="btn-modal-confirm" onclick="confirmModalOrder()">
+          ຢືນຢັນການສັ່ງຊື້
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+    </div><!-- /modal-box -->
+  </div><!-- /modal-overlay -->
+
+  <script src="script.js"></script>
+</body>
+</html>
